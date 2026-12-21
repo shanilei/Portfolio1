@@ -424,11 +424,10 @@ body.p-calc {
 .p-calc img { max-width: 100%; }
 
 /* problem and solution, side by side */
-.ps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.ps > div { border-radius: 20px; padding: 24px 24px 26px; background: #fff; box-shadow: var(--card-shadow); }
-.ps > .sol { background: var(--coral); box-shadow: none; }
-.p-calc .cs-body .ps h2 { font-size: 16px; font-weight: 600; margin: 0 0 28px; letter-spacing: 0; color: var(--accent-ink); }
-.p-calc .cs-body .ps .sol h2 { color: #16100E; }
+.ps { display: grid; grid-template-columns: 1fr; gap: 0; }
+.ps > div { padding: 24px 0 28px; border-top: 1px solid var(--line); }
+.ps > div:last-child { padding-bottom: 0; }
+.p-calc .cs-body .ps h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0; color: var(--accent-ink); }
 .p-calc .cs-body .ps p { margin: 0; font-size: 20px; line-height: 1.45; color: var(--ink); }
 
 /* process: four cards hanging from a line, on black */
@@ -602,7 +601,7 @@ body.p-calc {
 .pz-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px 5px 5px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500; color: var(--muted); background: transparent; cursor: pointer; transition: background .25s ease, color .25s ease; }
 .pz-tabs button:hover { color: var(--ink); }
 .pz-tabs button[aria-selected="true"] { background: #111210; color: #fff; }
-.pz-tabs img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.pz-tabs img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 .pz-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 2.6vw, 32px); }
 .pz-card + .pz-card { margin-top: 16px; }
 .pz-live .pz-card + .pz-card { margin-top: 0; }
@@ -654,42 +653,18 @@ body.p-calc {
 .uf-legend i.second { background: #fff; box-shadow: inset 0 0 0 1.4px #20211F; }
 
 /* high-fidelity wireframes: outlined arrows, bottom left */
-.wf-nav { display: flex; gap: 10px; margin-top: 6px; }
-.wf-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
-.wf-btn:hover { background: var(--ink); color: #fff; }
-.wf-btn:focus-visible { outline: none; background: var(--ink); color: #fff; }
+.wf-nav { display: flex; gap: 4px; margin: 6px 0 0 -10px; }
+.wf-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+.wf-btn:hover { color: var(--accent-ink); }
+.wf-btn:focus-visible { outline: none; color: var(--accent-ink); }
 .wf-btn:disabled { opacity: .3; cursor: default; background: transparent; color: var(--ink); }
-.wf-btn svg { width: 16px; height: 16px; }
+.wf-btn svg { width: 22px; height: 22px; }
 .p-calc .cs-body ul.wf { scrollbar-width: none; }
 .p-calc .cs-body ul.wf::-webkit-scrollbar { display: none; }
 
 /* home screen and schedule: smaller phones */
 .evo { grid-template-columns: 176px 44px 176px 176px; gap: 20px; justify-content: start; }
 .steps3 { grid-template-columns: repeat(3, 196px); gap: 36px; justify-content: start; }
-
-/* prototype: tap the highlighted spot to move on */
-.proto { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-top: 20px; padding: clamp(20px, 3vw, 36px); border-radius: 24px; background: linear-gradient(150deg, #0B0B0B 14%, #3A1409 58%, #B5330F 100%); color: #fff; }
-.pt-phone { position: relative; width: 260px; }
-.pt-screen { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); user-select: none; -webkit-user-drag: none; }
-.pt-hot { position: absolute; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 131, 104, .14); box-shadow: 0 0 0 2px rgba(255, 131, 104, .95); cursor: pointer; transition: background .2s ease; }
-.pt-hot:hover { background: rgba(255, 131, 104, .3); }
-.pt-hot.ping { animation: ptPing .9s ease-out 2; }
-@keyframes ptPing { 0% { box-shadow: 0 0 0 2px rgba(255, 131, 104, .95), 0 0 0 2px rgba(255, 100, 66, .7); } 100% { box-shadow: 0 0 0 2px rgba(255, 131, 104, .95), 0 0 0 16px rgba(255, 100, 66, 0); } }
-.pt-count { font-size: 13px; font-weight: 500; letter-spacing: .08em; color: rgba(255,255,255,.65); font-variant-numeric: tabular-nums; }
-.p-calc .cs-body .pt-title { margin: 6px 0 6px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; color: #fff; }
-.p-calc .cs-body .pt-text { margin: 0; font-size: 17px; color: rgba(255,255,255,.8); }
-.pt-dots { list-style: none; display: flex; gap: 6px; margin: 24px 0 0; padding: 0; }
-.pt-dots li { width: 18px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); transition: background .3s ease, width .3s ease; }
-.pt-dots li.on { width: 30px; background: var(--orange-2); }
-.pt-dots li.done { background: rgba(255,255,255,.6); }
-.pt-nav { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
-.pt-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid rgba(255,255,255,.7); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
-.pt-btn:hover { background: rgba(255,255,255,.12); }
-.pt-btn:disabled { opacity: .3; cursor: default; background: transparent; }
-.pt-btn svg { width: 16px; height: 16px; }
-.pt-restart { margin-left: 6px; padding: 9px 18px; border: 0; border-radius: 999px; background: #fff; color: #16100E; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-.pt-restart:hover { background: #FFE3DB; }
-.proto :focus-visible { outline-color: #fff; }
 
 /* additional screens: three fanned groups that spread on hover */
 .xs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
@@ -783,14 +758,12 @@ body.p-calc {
 @media (prefers-reduced-motion: reduce) {
   .uf-armed .n, .uf-armed .hd { opacity: 1; }
   .uf-armed .ln { stroke-dashoffset: 0; }
-  .uf-armed.play .n, .uf-armed.play .ln, .uf-armed.play .hd, .pt-hot.ping { animation: none; }
+  .uf-armed.play .n, .uf-armed.play .ln, .uf-armed.play .hd { animation: none; }
   .xs-fan img { transition: none; }
 }
 @media (max-width: 900px) {
   .cc { grid-template-columns: 1fr 1fr; }
   .xs { grid-template-columns: 1fr; max-width: 420px; }
-  .proto { grid-template-columns: 220px minmax(0, 1fr); }
-  .pt-phone { width: 220px; }
 }
 @media (max-width: 640px) {
   .pz-cols { grid-template-columns: 1fr; }
@@ -801,9 +774,6 @@ body.p-calc {
   .evo { grid-template-columns: 1fr 1fr; gap: 24px 16px; justify-content: stretch; }
   .steps3 { grid-template-columns: 1fr; max-width: 220px; }
   .uf-box.scrollx .uf { width: 760px; max-width: none; }
-  .proto { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .pt-phone { width: min(240px, 70vw); }
-  .pt-dots, .pt-nav { justify-content: center; }
   .cc { grid-template-columns: 1fr; }
   .xs { max-width: none; }
 }
@@ -938,8 +908,8 @@ body.p-calc {
           <p>We conducted in-depth interviews with frequent attendees of Calcalist events, aiming to expand on the survey findings. They helped us better understand attendees' needs, habits and expectations, and shape a clearer direction for the app.</p>
           <div class="pz bleed">
             <div class="pz-tabs" role="tablist" aria-label="Interviewees" hidden>
-              <button type="button" role="tab" id="pz-tab-adi" aria-controls="pz-adi" aria-selected="true"><img src="calc-adi.webp" alt="" width="560" height="951">Adi Shapira</button>
-              <button type="button" role="tab" id="pz-tab-yoav" aria-controls="pz-yoav" aria-selected="false" tabindex="-1"><img src="calc-yoav.webp" alt="" width="560" height="951">Yoav Ben-David</button>
+              <button type="button" role="tab" id="pz-tab-adi" aria-controls="pz-adi" aria-selected="true"><img src="calc-av-adi.webp" alt="" width="160" height="160">Adi Shapira</button>
+              <button type="button" role="tab" id="pz-tab-yoav" aria-controls="pz-yoav" aria-selected="false" tabindex="-1"><img src="calc-av-yoav.webp" alt="" width="160" height="160">Yoav Ben-David</button>
             </div>
             <div class="pz-card" id="pz-adi" role="tabpanel" aria-labelledby="pz-tab-adi">
               <div class="pz-head">
@@ -1147,25 +1117,6 @@ body.p-calc {
               <button type="button" class="sc-btn prev" aria-label="Previous screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button>
               <span class="sc-count" aria-live="polite">1 / 10</span>
               <button type="button" class="sc-btn next" aria-label="Next screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
-            </div>
-          </div>
-          <h3>Try the prototype</h3>
-          <p>A short click through of the main flow, from the first screen to setting a meeting. Tap the highlighted spot on each screen.</p>
-          <div class="proto bleed" aria-label="Clickable prototype">
-            <div class="pt-phone">
-              <img class="pt-screen" src="calc-onb-1.webp" width="600" height="1211" alt="Onboarding: Your journey begins here">
-              <button type="button" class="pt-hot" aria-label="Skip"></button>
-            </div>
-            <div class="pt-side">
-              <span class="pt-count" aria-live="polite">01 / 10</span>
-              <h4 class="pt-title">Onboarding</h4>
-              <p class="pt-text">Tap Skip.</p>
-              <ol class="pt-dots" aria-hidden="true"></ol>
-              <div class="pt-nav">
-                <button type="button" class="pt-btn pt-back" aria-label="Previous screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button>
-                <button type="button" class="pt-btn pt-next" aria-label="Next screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
-                <button type="button" class="pt-restart">Start over</button>
-              </div>
             </div>
           </div>
           <h3>Additional screens</h3>
@@ -1475,62 +1426,6 @@ body.p-calc {
   row.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
-})();
-
-// Prototype: each screen has one hotspot that leads to the next. A tap anywhere else shows where to tap.
-(function () {
-  var root = document.querySelector('.proto');
-  if (!root) return;
-  var S = [
-    { src: 'calc-onb-1.webp', alt: 'Onboarding: Your journey begins here', title: 'Onboarding', text: 'Tap Skip.', label: 'Skip', hot: [85.5, 9.5, 12, 3.6], r: 99 },
-    { src: 'calc-onb-2.webp', alt: 'Onboarding: Find your next big opportunity', title: 'Onboarding', text: 'Slide to start. Here, a tap on the bar is enough.', label: 'Start', hot: [50, 90.7, 75.5, 6.2], r: 99 },
-    { src: 'calc-login.webp', alt: 'Create account form', title: 'Create an account', text: 'Tap Log in.', label: 'Log in', hot: [49.8, 80.5, 37.4, 6.4], r: 99 },
-    { src: 'calc-personal.webp', alt: 'Choose your favourite topics', title: 'Choose your topics', text: 'Tap Next.', label: 'Next', hot: [78.5, 91.2, 26.4, 5.1], r: 99 },
-    { src: 'calc-home-new.webp', alt: 'Home screen with events to explore', title: 'Home', text: 'Open the first event.', label: 'Open the event', hot: [50.2, 42.2, 79.6, 38], r: 12 },
-    { src: 'calc-event.webp', alt: 'Event page with a confirmation sheet', title: 'Event registration', text: 'You’re in. Add it to your schedule.', label: 'Add to schedule', hot: [71.5, 93, 39, 5.1], r: 99 },
-    { src: 'calc-sched-1.webp', alt: 'Your schedule, with three parallel lectures', title: 'Your schedule', text: 'Open the BOOST lecture.', label: 'Open the lecture', hot: [50.1, 54.6, 79.8, 10.6], r: 10 },
-    { src: 'calc-lecture.webp', alt: 'Lecture details with its hosts', title: 'Lecture and hosts', text: 'Tap Dror Bin to meet the host.', label: 'Dror Bin', hot: [27.7, 64.4, 30.6, 5], r: 99 },
-    { src: 'calc-host.webp', alt: 'Host profile: Dror Bin', title: 'Host information', text: 'Ask for a meeting.', label: 'I want a meeting', hot: [49.4, 81.3, 36, 5], r: 99 },
-    { src: 'calc-meet.webp', alt: 'Meeting suggestions', title: 'Meeting suggestions', text: 'Set a meeting with Dorit.', label: 'Set meeting', hot: [68.5, 49, 34.6, 5], r: 99 }
-  ];
-  var img = root.querySelector('.pt-screen'), hot = root.querySelector('.pt-hot'), phone = root.querySelector('.pt-phone');
-  var count = root.querySelector('.pt-count'), title = root.querySelector('.pt-title'), text = root.querySelector('.pt-text');
-  var dots = root.querySelector('.pt-dots'), back = root.querySelector('.pt-back'), fwd = root.querySelector('.pt-next');
-  var cur = 0, done = false;
-  S.forEach(function () { dots.appendChild(document.createElement('li')); });
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function ping() { hot.classList.remove('ping'); void hot.offsetWidth; hot.classList.add('ping'); }
-  function show(i) {
-    cur = i; done = false;
-    var s = S[i];
-    img.src = s.src; img.alt = s.alt;
-    hot.hidden = false;
-    hot.style.left = (s.hot[0] - s.hot[2] / 2) + '%'; hot.style.top = (s.hot[1] - s.hot[3] / 2) + '%';
-    hot.style.width = s.hot[2] + '%'; hot.style.height = s.hot[3] + '%'; hot.style.borderRadius = s.r + 'px';
-    hot.setAttribute('aria-label', s.label);
-    count.textContent = pad(i + 1) + ' / ' + S.length;
-    title.textContent = s.title; text.textContent = s.text;
-    Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : k < i ? 'done' : ''; });
-    back.disabled = i === 0; fwd.disabled = false;
-    ping();
-    if (S[i + 1]) { var pre = new Image(); pre.src = S[i + 1].src; }
-  }
-  function finish() {
-    done = true; hot.hidden = true;
-    title.textContent = 'Meeting set'; text.textContent = 'That’s the main flow, from the first screen to a meeting. Start over to try it again.';
-    Array.prototype.forEach.call(dots.children, function (d) { d.className = 'done'; });
-    fwd.disabled = true;
-  }
-  function advance() { if (cur < S.length - 1) show(cur + 1); else finish(); }
-  hot.addEventListener('click', function (e) { e.stopPropagation(); advance(); });
-  phone.addEventListener('click', function () { if (!done) ping(); });
-  fwd.addEventListener('click', advance);
-  back.addEventListener('click', function () { if (done) show(cur); else if (cur > 0) show(cur - 1); });
-  root.querySelector('.pt-restart').addEventListener('click', function () { show(0); });
-  show(0);
-  hot.classList.remove('ping');
-  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ping(); } }, { threshold: 0.5 });
-  io.observe(phone);
 })();
 
 // Additional screens: click (or Enter) a group to see its screens bigger.
