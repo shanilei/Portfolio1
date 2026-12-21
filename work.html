@@ -145,6 +145,15 @@ a { color: inherit; text-decoration: none; }
 
 .c-checkout { background: linear-gradient(140deg, #5D6CF0 0%, #9D8FEA 50%, #F1B5CC 100%); }
 .c-dream    { background: linear-gradient(151deg, #9C9AC0 14%, #B5A9E4 50%, #DDCBF2 86%); }
+.c-brand    { background: linear-gradient(151deg, #1B1A5C 10%, #2B2580 55%, #6B5BC9 100%); display: grid; place-items: center; }
+.br-poster  { width: calc(100% - 40px); height: auto; border-radius: 10px; box-shadow: 0 24px 50px -22px rgba(5, 4, 30, .7); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.br-play    { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: #1B1A5C; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); transition: transform .3s ease; }
+.br-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.card:hover .br-poster { transform: scale(1.03); }
+.card:hover .br-play { transform: scale(1.08); }
+.c-film     { background: linear-gradient(151deg, #F3D9DE 10%, #F6E7D2 55%, #DCE6EE 100%); display: grid; place-items: center; }
+.c-film .br-play { color: #20211F; }
+
 .c-hotjar   { background: linear-gradient(140deg, #F6C2AA 0%, #F9DDD0 55%, #FBEAE2 100%); }
 .c-calc    { background: linear-gradient(140deg, #F2D2C6 0%, #FBE3D8 55%, #F4F1EC 100%); }
 .calc-phones { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -357,9 +366,10 @@ a { color: inherit; text-decoration: none; }
       </div>
 
       <div class="wk-tabs" role="tablist" aria-label="Filter projects">
-        <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">4</span></button>
+        <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">6</span></button>
         <button type="button" role="tab" aria-selected="false" data-filter="mobile">Mobile <span class="count">1</span></button>
         <button type="button" role="tab" aria-selected="false" data-filter="web">Web / Complex UX <span class="count">3</span></button>
+        <button type="button" role="tab" aria-selected="false" data-filter="branding">Video &amp; branding <span class="count">2</span></button>
       </div>
 
       <ul class="gallery">
@@ -395,6 +405,20 @@ a { color: inherit; text-decoration: none; }
             <div class="cover c-cart"><div class="tc-stage" data-s="main"><img class="tc-done" src="tinycart-card-done.webp" width="1600" height="907" alt=""><img class="tc-settings" src="tinycart-card-settings.webp" width="1600" height="907" alt=""><img class="tc-main" src="tinycart-card-main.webp" width="1600" height="907" alt=""><span class="tc-ring"></span><svg class="tc-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.3 1.5L9.6 19z" fill="#20211F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
             <span class="name">Tiny Cart</span>
             <span class="disciplines"><span class="tag sm t-pink">Product design</span><span class="tag sm t-orange">UI</span><span class="tag sm t-blue">Wix</span><span class="tag sm t-cream">Complex UX</span></span>
+          </a>
+        </li>
+        <li data-cat="branding">
+          <a class="card" href="dream-journal.html#video">
+            <div class="cover c-brand"><img class="br-poster" src="dream-social-video-poster.jpg" width="1600" height="900" alt="" loading="lazy"><span class="br-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></div>
+            <span class="name">Lucid · Social video</span>
+            <span class="disciplines"><span class="tag sm t-pink">Branding</span><span class="tag sm t-blue">Video</span></span>
+          </a>
+        </li>
+        <li data-cat="branding">
+          <a class="card" href="the-revolution.html">
+            <div class="cover c-film"><img class="br-poster" src="ai-film-sweet-revolution-poster.jpg" width="1600" height="900" alt="" loading="lazy"><span class="br-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></div>
+            <span class="name">The Revolution</span>
+            <span class="disciplines"><span class="tag sm t-blue">AI</span><span class="tag sm t-cream">Video</span></span>
           </a>
         </li>
       </ul>
@@ -605,7 +629,7 @@ a { color: inherit; text-decoration: none; }
   row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   row.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
-// Work page filter tabs: All / Mobile / Web and complex UX.
+// Work page filter tabs: All / Mobile / Web and complex UX / Video and branding.
 (function () {
   var tabs = document.querySelectorAll('.wk-tabs [data-filter]');
   var items = document.querySelectorAll('.gallery li[data-cat]');
