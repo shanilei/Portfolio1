@@ -149,9 +149,17 @@ a { color: inherit; text-decoration: none; }
 .c-calc    { background: linear-gradient(140deg, #F2D2C6 0%, #FBE3D8 55%, #F4F1EC 100%); }
 .calc-phones { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .card:hover .calc-phones { transform: scale(1.03); }
-.calc-phones img { position: absolute; height: 82%; width: auto; top: 9%; filter: drop-shadow(16px 14px 26px rgba(0,0,0,.22)); }
-.calc-phones .cp1 { left: 22%; z-index: 1; }
-.calc-phones .cp2 { position: absolute; left: 49%; top: 11%; height: 78%; filter: drop-shadow(16px 14px 26px rgba(0,0,0,.22)); }
+/* Calcalist card: a tap on skip moves onboarding to its next screen, then My events switches to the events feed.
+   Plays once when the card first shows, then stays still; hovering the card plays it again. */
+.calc-phones .cp { position: absolute; display: block; filter: drop-shadow(16px 14px 26px rgba(0,0,0,.22)); }
+.calc-phones .cp img { display: block; height: 100%; width: auto; }
+.calc-phones .cp1 { left: 22%; top: 9%; height: 82%; z-index: 1; }
+.calc-phones .cp2 { left: 49%; top: 11%; height: 78%; }
+.calc-phones .cp-over { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s cubic-bezier(.4,0,.2,1); }
+.calc-phones[data-s="start"] .cp2 .cp-over, .calc-phones[data-s="onb"] .cp2 .cp-over, .calc-phones[data-s="onb"] .cp1 .cp-over, .calc-phones[data-s="end"] .cp1 .cp-over { opacity: 1; }
+.calc-phones.snap .cp-over { transition: none; }
+.cp-ring { position: absolute; left: 85.5%; top: 9.6%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid rgba(250, 71, 31, .85); opacity: 0; transform: scale(.3); pointer-events: none; }
+.calc-phones.press .cp-ring { animation: hj-ring .6s ease-out; }
 .c-cart     { background: linear-gradient(140deg, #D3B48F 14%, #EFC993 50%, #F8DFB0 86%); }
 .placeholder { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: 13px; text-align: center; max-width: 70%; }
 
@@ -399,7 +407,7 @@ a { color: inherit; text-decoration: none; }
         </li>
         <li data-cat="mobile">
           <a class="card" href="calcalist.html">
-            <div class="cover c-calc"><div class="calc-phones"><img class="cp1" src="calc-onb-1.webp" width="600" height="1211" alt="" loading="lazy"><img class="cp2" src="calc-home-new.webp" width="600" height="1212" alt="" loading="lazy"></div></div>
+            <div class="cover c-calc"><div class="calc-phones"><span class="cp cp1"><img src="calc-onb-1.webp" width="600" height="1211" alt="" loading="lazy"><img class="cp-over" src="calc-onb-2.webp" width="600" height="1209" alt="" loading="lazy"><span class="cp-ring"></span></span><span class="cp cp2"><img src="calc-home-new.webp" width="600" height="1212" alt="" loading="lazy"><img class="cp-over" src="calc-home-my.webp" width="600" height="1212" alt="" loading="lazy"></span></div></div>
             <span class="name">Calcalist Conferences</span>
             <span class="disciplines"><span class="tag sm t-pink">Product design</span><span class="tag sm t-orange">Mobile</span><span class="tag sm t-cream">UX research</span></span>
           </a>
@@ -628,6 +636,38 @@ a { color: inherit; text-decoration: none; }
       });
     });
   });
+})();
+
+// Calcalist card: a tap on skip moves onboarding to its next screen, then the second phone switches
+// from My events to the events feed. Plays once in view; hovering the card plays it again.
+(function () {
+  var stage = document.querySelector('.calc-phones');
+  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var running = false;
+  function play() {
+    if (running) return;
+    running = true;
+    var t = 0, at = function (ms, fn) { t += ms; setTimeout(fn, t); };
+    stage.classList.add('snap');
+    stage.setAttribute('data-s', 'start');
+    void stage.offsetWidth;
+    stage.classList.remove('snap');
+    at(900, function () { stage.classList.add('press'); });
+    at(250, function () { stage.setAttribute('data-s', 'onb'); });
+    at(500, function () { stage.classList.remove('press'); });
+    at(700, function () { stage.setAttribute('data-s', 'end'); });
+    at(700, function () { running = false; });
+  }
+  stage.setAttribute('data-s', 'start');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      play();
+    }, { threshold: 0.5 });
+    io.observe(stage);
+  } else play();
+  stage.closest('.card').addEventListener('mouseenter', play);
 })();
 </script>
 </body>

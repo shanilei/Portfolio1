@@ -513,6 +513,8 @@ body.p-dream {
 .dj-screens figcaption, .dj-system figcaption { color: var(--soft); margin-top: 12px; }
 .dj-system { margin-top: 48px; margin-bottom: 0; }
 .dj-system img { width: 100%; height: auto; }
+.dj-video { margin: 24px 0 0; }
+.dj-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #14134a; box-shadow: 0 24px 48px -28px rgba(20, 15, 61, .55); }
 
 .p-dream .todo { font-family: var(--sans) !important; max-width: 744px !important; }
 .p-dream .next { border-top-color: var(--line); }
@@ -804,6 +806,7 @@ body.p-dream {
           <li><a href="#screens">Key screens</a></li>
           <li><a href="#build">Building it</a></li>
           <li><a href="#learnings">Key learnings</a></li>
+          <li><a href="#video">Video and branding</a></li>
         </ol>
       </nav>
       </aside>
@@ -1002,8 +1005,8 @@ body.p-dream {
             <h3>What building it taught me</h3>
             <p class="lt-close">Designing for AI from the inside changed how I design for it. <span>Structure the output, and the interface can be calm.</span></p>
             <ol class="lt-stairs">
-              <li class="lt s1">
-                <button type="button" class="lt-pill" aria-expanded="false" aria-controls="lt-d0"><span class="lt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></span><span class="lt-title">New tools, fast.</span><span class="lt-n">01</span><span class="lt-plus" aria-hidden="true"></span></button>
+              <li class="lt s1 open">
+                <button type="button" class="lt-pill" aria-expanded="true" aria-controls="lt-d0"><span class="lt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></span><span class="lt-title">New tools, fast.</span><span class="lt-n">01</span><span class="lt-plus" aria-hidden="true"></span></button>
                 <span class="lt-text" id="lt-d0">I picked up tools I had never used and learned them by building.</span>
               </li>
               <li class="lt s2">
@@ -1043,6 +1046,14 @@ body.p-dream {
               <li style="--i:1"><span class="n">02</span><div><strong>Interpretation length.</strong><p>Some wanted it shorter, others wanted more room for it. Next step: test both.</p></div></li>
             </ol>
           </div>
+        </section>
+
+        <section id="video">
+          <h2>Video and branding</h2>
+          <p>Introducing Lucid through a short social film, bringing the product experience and brand to life.</p>
+          <figure class="dj-video">
+            <video src="dream-social-video.mp4" poster="dream-social-video-poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Lucid social video: the app's screens float in a night sky, then the Lucid logo"></video>
+          </figure>
         </section>
 
         <nav class="more" aria-label="More projects">
