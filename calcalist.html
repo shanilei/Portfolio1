@@ -469,20 +469,6 @@ body.p-calc {
 .p-calc .cs-body .cmp-grid li { font-size: 15px; line-height: 1.55; margin-bottom: 6px; }
 .cmp-grid li::marker { color: var(--orange); }
 
-/* personas: portrait beside four outlined cards, mirrored for the second one */
-.persona { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; margin-top: 24px; }
-.persona + .persona { grid-template-columns: minmax(0, 1fr) 210px; margin-top: 40px; }
-.persona + .persona .portrait { order: 2; }
-.persona .portrait { width: 100%; height: 100%; max-height: 460px; min-height: 100%; object-fit: cover; object-position: 50% 15%; border-radius: 24px; }
-.p-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.p-cards > div { border: 2.5px solid var(--orange); border-radius: 22px; padding: 18px 20px; }
-.p-calc .cs-body .p-cards h3, .p-calc .cs-body .p-cards h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.p-calc .cs-body .p-cards p, .p-calc .cs-body .p-cards li { font-size: 14.5px; line-height: 1.55; color: var(--ink); margin: 0; max-width: none; }
-.p-calc .cs-body .p-cards ul { list-style: none; margin: 0; padding: 0; }
-.p-calc .cs-body .p-cards li + li { margin-top: 10px; }
-.p-cards .bio { display: block; font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
-.p-calc .cs-body em.key { font-style: normal; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-
 /* conclusions */
 .p-calc .cs-body ul.conclusions { list-style: none; padding: 0; margin: 0 var(--bleed) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: none; }
 .p-calc .cs-body .conclusions li { margin: 0; padding: 18px 22px; border-radius: 22px; background: #E0E1E3; font-size: 15px; line-height: 1.55; color: #30343F; max-width: none; }
@@ -576,9 +562,6 @@ body.p-calc {
 
 @media (max-width: 1100px) { body.p-calc { --bleed: 0px; } }
 @media (max-width: 900px) {
-  .persona, .persona + .persona { grid-template-columns: 160px minmax(0, 1fr); }
-  .persona + .persona .portrait { order: 0; }
-  .p-cards { grid-template-columns: 1fr; }
   .p-calc .cs-body ol.proc { grid-template-columns: 1fr 1fr; }
   .proc::before { display: none; }
   .p-calc .cs-body .proc > li { margin-top: 0; }
@@ -595,8 +578,6 @@ body.p-calc {
   .proc-panel { padding: 14px; }
   .dj-tabs { display: flex; }
   .dj-tabs button { flex: 1; padding: 8px 10px; font-size: 13px; }
-  .persona, .persona + .persona { grid-template-columns: 1fr; }
-  .persona .portrait { height: 300px; min-height: 0; }
   .p-calc .cs-body p.goal { font-size: 22px !important; line-height: 1.35 !important; }
   .evo { grid-template-columns: 1fr 1fr; gap: 24px 16px; align-items: start; }
   .evo .arrow { transform: none; width: 72px; align-self: center; justify-self: center; }
@@ -610,6 +591,221 @@ body.p-calc {
   /* wide sheets stay readable: they scroll sideways inside their card */
   .scrollx { overflow-x: auto; }
   .scrollx img { width: 720px; max-width: none; }
+}
+
+/* ---------- Calcalist, second pass ---------- */
+
+/* interviews: one persona at a time, switched by tabs */
+.pz { margin-top: 24px; }
+.pz-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; background: #fff; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+.pz-tabs[hidden] { display: none; }
+.pz-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px 5px 5px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500; color: var(--muted); background: transparent; cursor: pointer; transition: background .25s ease, color .25s ease; }
+.pz-tabs button:hover { color: var(--ink); }
+.pz-tabs button[aria-selected="true"] { background: #111210; color: #fff; }
+.pz-tabs img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; }
+.pz-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 2.6vw, 32px); }
+.pz-card + .pz-card { margin-top: 16px; }
+.pz-live .pz-card + .pz-card { margin-top: 0; }
+.p-calc .cs-body .pz h3 { margin: 2px 0 2px; font-size: 22px; font-weight: 500; }
+.p-calc .cs-body .pz-bio { margin: 0 0 14px; font-size: 15px; color: var(--soft); }
+.p-calc .cs-body .pz-motive { margin: 0; padding-left: 14px; border-left: 2px solid var(--orange); font-size: 17px; line-height: 1.55; color: var(--ink); max-width: none; }
+.pz-motive span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 2px; }
+.pz-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 24px; border-top: 1px solid var(--line); }
+.pz-cols > div { padding: 20px 0 0; }
+.pz-cols > div + div { padding-left: 24px; margin-left: 24px; border-left: 1px solid var(--line); }
+.p-calc .cs-body .pz h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.pz h4::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.pz-need h4::before { background: transparent; box-shadow: inset 0 0 0 2px var(--orange); }
+.p-calc .cs-body .pz ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+.p-calc .cs-body .pz li { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: none; }
+.p-calc .cs-body .pz li + li { margin-top: 10px; }
+.p-calc .cs-body .pz em.key { color: var(--ink); }
+
+/* UX conclusions: numbered, no fill */
+.p-calc .cs-body ul.conclusions { counter-reset: uxc; gap: 0 40px; }
+.p-calc .cs-body .conclusions li { position: relative; counter-increment: uxc; padding: 18px 0 20px 48px; border-radius: 0; background: none; border-top: 1px solid var(--line); color: var(--muted); }
+.conclusions li::before { content: counter(uxc, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-size: 14px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
+/* user flow: built from components, draws itself once when it comes into view, again on hover */
+.uf-box { background: #fff; border-radius: 20px; box-shadow: var(--card-shadow); padding: clamp(12px, 2vw, 24px); }
+.uf { display: block; width: 100%; height: auto; }
+.uf .ln, .uf .hd { fill: none; stroke: #20211F; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.uf rect { stroke-width: 1.4; }
+.uf .start rect { fill: #E9573A; stroke: #E9573A; }
+.uf .main rect { fill: #F08A6C; stroke: #F08A6C; }
+.uf .second rect { fill: #fff; stroke: #20211F; }
+.uf text { font-family: "Poppins", sans-serif; font-size: 16px; font-weight: 600; fill: #16100E; text-anchor: middle; dominant-baseline: central; }
+.uf text.sm { font-size: 14.5px; }
+.uf .n { transform-box: fill-box; transform-origin: center; }
+.uf-armed .n { opacity: 0; }
+.uf-armed .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.uf-armed .hd { opacity: 0; }
+.uf-armed.play .n { animation: ufIn .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d) * 210ms); }
+.uf-armed.play .ln { animation: ufDraw .4s ease-out both; animation-delay: calc(var(--d) * 210ms); }
+.uf-armed.play .hd { animation: ufFade .2s ease both; animation-delay: calc(var(--d) * 210ms + 360ms); }
+@keyframes ufIn { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ufDraw { to { stroke-dashoffset: 0; } }
+@keyframes ufFade { from { opacity: 0; } to { opacity: 1; } }
+.uf-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.uf-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.uf-legend i { width: 14px; height: 14px; border-radius: 50%; }
+.uf-legend i.start { background: #E9573A; }
+.uf-legend i.main { background: #F08A6C; }
+.uf-legend i.second { background: #fff; box-shadow: inset 0 0 0 1.4px #20211F; }
+
+/* high-fidelity wireframes: outlined arrows, bottom left */
+.wf-nav { display: flex; gap: 10px; margin-top: 6px; }
+.wf-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+.wf-btn:hover { background: var(--ink); color: #fff; }
+.wf-btn:focus-visible { outline: none; background: var(--ink); color: #fff; }
+.wf-btn:disabled { opacity: .3; cursor: default; background: transparent; color: var(--ink); }
+.wf-btn svg { width: 16px; height: 16px; }
+.p-calc .cs-body ul.wf { scrollbar-width: none; }
+.p-calc .cs-body ul.wf::-webkit-scrollbar { display: none; }
+
+/* home screen and schedule: smaller phones */
+.evo { grid-template-columns: 176px 44px 176px 176px; gap: 20px; justify-content: start; }
+.steps3 { grid-template-columns: repeat(3, 196px); gap: 36px; justify-content: start; }
+
+/* prototype: tap the highlighted spot to move on */
+.proto { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-top: 20px; padding: clamp(20px, 3vw, 36px); border-radius: 24px; background: linear-gradient(150deg, #0B0B0B 14%, #3A1409 58%, #B5330F 100%); color: #fff; }
+.pt-phone { position: relative; width: 260px; }
+.pt-screen { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); user-select: none; -webkit-user-drag: none; }
+.pt-hot { position: absolute; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 131, 104, .14); box-shadow: 0 0 0 2px rgba(255, 131, 104, .95); cursor: pointer; transition: background .2s ease; }
+.pt-hot:hover { background: rgba(255, 131, 104, .3); }
+.pt-hot.ping { animation: ptPing .9s ease-out 2; }
+@keyframes ptPing { 0% { box-shadow: 0 0 0 2px rgba(255, 131, 104, .95), 0 0 0 2px rgba(255, 100, 66, .7); } 100% { box-shadow: 0 0 0 2px rgba(255, 131, 104, .95), 0 0 0 16px rgba(255, 100, 66, 0); } }
+.pt-count { font-size: 13px; font-weight: 500; letter-spacing: .08em; color: rgba(255,255,255,.65); font-variant-numeric: tabular-nums; }
+.p-calc .cs-body .pt-title { margin: 6px 0 6px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; color: #fff; }
+.p-calc .cs-body .pt-text { margin: 0; font-size: 17px; color: rgba(255,255,255,.8); }
+.pt-dots { list-style: none; display: flex; gap: 6px; margin: 24px 0 0; padding: 0; }
+.pt-dots li { width: 18px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); transition: background .3s ease, width .3s ease; }
+.pt-dots li.on { width: 30px; background: var(--orange-2); }
+.pt-dots li.done { background: rgba(255,255,255,.6); }
+.pt-nav { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+.pt-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid rgba(255,255,255,.7); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+.pt-btn:hover { background: rgba(255,255,255,.12); }
+.pt-btn:disabled { opacity: .3; cursor: default; background: transparent; }
+.pt-btn svg { width: 16px; height: 16px; }
+.pt-restart { margin-left: 6px; padding: 9px 18px; border: 0; border-radius: 999px; background: #fff; color: #16100E; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.pt-restart:hover { background: #FFE3DB; }
+.proto :focus-visible { outline-color: #fff; }
+
+/* additional screens: three fanned groups that spread on hover */
+.xs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.xs-group { margin: 0; outline: none; }
+.xs-fan { position: relative; height: 400px; border-radius: 20px; background: var(--stone); overflow: hidden; }
+.xs-fan img { position: absolute; left: 50%; bottom: -44px; width: 168px; height: auto; margin-left: -84px; transform-origin: 50% 100%; filter: drop-shadow(0 14px 22px rgba(20, 12, 8, .22)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.xs-fan img:nth-child(1) { transform: translateX(-58px) rotate(-9deg); }
+.xs-fan img:nth-child(2) { z-index: 1; transform: translateY(-16px); }
+.xs-fan img:nth-child(3) { transform: translateX(58px) rotate(9deg); }
+.xs-group:hover .xs-fan img:nth-child(1), .xs-group:focus-visible .xs-fan img:nth-child(1) { transform: translateX(-112px) rotate(-4deg) translateY(-8px); }
+.xs-group:hover .xs-fan img:nth-child(2), .xs-group:focus-visible .xs-fan img:nth-child(2) { transform: translateY(-32px); }
+.xs-group:hover .xs-fan img:nth-child(3), .xs-group:focus-visible .xs-fan img:nth-child(3) { transform: translateX(112px) rotate(4deg) translateY(-8px); }
+.xs-group { cursor: zoom-in; }
+.xs-group:focus-visible { outline: none; }
+/* additional screens, larger: opens on click */
+.xs-view { position: fixed; inset: 0; width: min(1120px, calc(100vw - 32px)); height: fit-content; max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: clamp(20px, 3vw, 40px); border: 0; border-radius: 28px; background: var(--stone); color: var(--ink); overflow: auto; }
+.p-calc .cs-body section > .xs-view { margin: auto; }
+.xs-view::backdrop { background: rgba(14, 10, 8, .72); }
+.xs-view[open] { animation: xsIn .3s cubic-bezier(.2,.7,.2,1); }
+@keyframes xsIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.xs-view-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: clamp(16px, 2.4vw, 28px); }
+.xs-view-head b { display: block; font-size: clamp(20px, 2vw, 26px); font-weight: 500; }
+.xs-view-head span { font-size: 15px; color: var(--muted); }
+.xs-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; transition: background .2s ease; }
+.xs-close:hover, .xs-close:focus-visible { outline: none; background: var(--orange); }
+.xs-close svg { width: 16px; height: 16px; }
+.xs-view-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); align-items: start; }
+.xs-view-shots img { display: block; width: 100%; max-width: 306px; max-height: calc(100dvh - 220px); height: auto; object-fit: contain; margin: 0 auto; filter: drop-shadow(0 18px 28px rgba(20, 12, 8, .22)); }
+@media (max-width: 640px) {
+  .xs-view-shots { grid-template-columns: 1fr; justify-items: center; }
+  .xs-view-shots img { max-height: none; width: min(280px, 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .xs-view[open] { animation: none; } }
+.xs-group figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.xs-group figcaption b { display: block; font-size: 16px; font-weight: 500; color: var(--ink); }
+
+/* cards, as components */
+.cc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 16px; }
+.cc-col { display: grid; gap: 14px; }
+.cc-card { position: relative; border-radius: 26px; padding: 20px; background: var(--stone); color: #16100E; font-size: 14px; line-height: 1.45; }
+.p-calc .cs-body :where(.cc) p { margin: 0; font-size: 14px; line-height: 1.5; max-width: none; color: inherit; }
+.cc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-title { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.cc-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+.cc-ic svg { width: 16px; height: 16px; }
+.cc-dark { background: #111; color: #fff; }
+.cc-orange { background: var(--orange); color: #fff; }
+.cc-white { background: #fff; color: #111; }
+.cc-btn { display: inline-block; margin-top: 16px; padding: 8px 18px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 14px; }
+.cc-coral { background: var(--coral); color: #16100E; }
+.cc-lecture { background: var(--stone-2); text-align: center; }
+.cc-lecture .cc-row { text-align: left; }
+.cc-time { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; }
+.cc-lecture .cc-title { margin: 8px 0 12px; text-align: left; }
+.p-calc .cs-body .cc-quote { position: relative; padding: 14px 14px 14px 26px; border-radius: 22px; background: var(--stone); text-align: left; }
+.cc-quote::before { content: ""; position: absolute; left: 13px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--orange-2); }
+.cc-hosts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.cc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 3px; border-radius: 999px; background: var(--stone); font-size: 13px; }
+.cc-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.cc-black { background: #111; color: #fff; }
+.cc-feedback .cc-small { position: absolute; top: 18px; right: 22px; }
+.cc-small { font-size: 13px; }
+.p-calc .cs-body .cc-hey { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 16px; }
+.cc-hey i { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
+.p-calc .cs-body .cc-big { margin-top: 4px; padding-right: 36px; font-size: 19px; line-height: 1.3; font-weight: 500; }
+.cc-feedback .cc-ic { position: absolute; right: 16px; bottom: 16px; }
+.p-calc .cs-body .cc-meta { display: flex; gap: 20px; margin-top: 8px; }
+.p-calc .cs-body .cc-venue { margin-top: 10px; }
+.p-calc .cs-body .cc-desc { margin-top: 10px; font-weight: 300; color: #3A3B3F; }
+.p-calc .cs-body .cc-strong { margin-top: 6px; font-weight: 500; }
+.cc-person { display: flex; align-items: center; gap: 12px; }
+.cc-person img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.cc-person b { display: block; font-size: 17px; font-weight: 600; }
+.cc-person span { font-size: 13px; color: #5E6068; }
+.p-calc .cs-body .cc-bio { margin-top: 12px; }
+.cc-speaker { text-align: left; }
+.cc-speaker .cc-btn { float: right; }
+.cc-speaker::after { content: ""; display: block; clear: both; }
+.cc-confirm { display: flex; flex-direction: column; align-items: center; padding: 30px 20px 28px; text-align: center; }
+.cc-check { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--orange); margin-bottom: 18px; }
+.cc-check svg { width: 40px; height: 40px; }
+.cc-confirm b { font-size: 24px; font-weight: 600; }
+.cc-confirm span:last-child { margin-top: 4px; font-size: 13px; }
+.cc-notif { padding: 14px 18px; border-radius: 20px; }
+.cc-notif b { font-size: 14px; font-weight: 600; }
+.p-calc .cs-body .cc-notif p { margin-top: 2px; }
+
+/* branding: logo first */
+.logo-row.first { margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .uf-armed .n, .uf-armed .hd { opacity: 1; }
+  .uf-armed .ln { stroke-dashoffset: 0; }
+  .uf-armed.play .n, .uf-armed.play .ln, .uf-armed.play .hd, .pt-hot.ping { animation: none; }
+  .xs-fan img { transition: none; }
+}
+@media (max-width: 900px) {
+  .cc { grid-template-columns: 1fr 1fr; }
+  .xs { grid-template-columns: 1fr; max-width: 420px; }
+  .proto { grid-template-columns: 220px minmax(0, 1fr); }
+  .pt-phone { width: 220px; }
+}
+@media (max-width: 640px) {
+  .pz-cols { grid-template-columns: 1fr; }
+  .pz-cols > div + div { padding-left: 0; margin-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+  .pz-tabs { display: flex; }
+  .pz-tabs button { flex: 1; font-size: 13px; padding-right: 10px; }
+  .pz-tabs img { width: 24px; height: 24px; }
+  .evo { grid-template-columns: 1fr 1fr; gap: 24px 16px; justify-content: stretch; }
+  .steps3 { grid-template-columns: 1fr; max-width: 220px; }
+  .uf-box.scrollx .uf { width: 760px; max-width: none; }
+  .proto { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .pt-phone { width: min(240px, 70vw); }
+  .pt-dots, .pt-nav { justify-content: center; }
+  .cc { grid-template-columns: 1fr; }
+  .xs { max-width: none; }
 }
 </style>
   <link rel="stylesheet" href="reveal.css">
@@ -740,22 +936,36 @@ body.p-calc {
         <section id="interviews">
           <h2>In-depth interviews</h2>
           <p>We conducted in-depth interviews with frequent attendees of Calcalist events, aiming to expand on the survey findings. They helped us better understand attendees' needs, habits and expectations, and shape a clearer direction for the app.</p>
-          <div class="persona bleed">
-            <img class="portrait" src="calc-adi.webp" width="560" height="951" alt="Persona portrait: Adi Shapira" loading="lazy">
-            <div class="p-cards">
-              <div><h3>Adi Shapira</h3><span class="bio">34, Ra’anana</span><p>VP of Marketing at a global fintech company</p></div>
-              <div><h4>Motivation at events</h4><p>To identify emerging trends early, meet potential partners, strengthen personal branding, and build smart connections.</p></div>
-              <div><h4>Pain points</h4><ul><li><em class="key">Disorganized and unclear schedule</em>: overlaps between sessions, difficulty locating key people to meet.</li><li>Difficulty filtering participants: it's not clear who is attending and what their interests are.</li><li>Lack of accurate information about session content: unclear if a talk is worth attending.</li></ul></div>
-              <div><h4>Needs</h4><ul><li><em class="key">Ability to identify and meet relevant participants</em>, both in advance and on site.</li><li>Smart documentation of connections and insights from the event.</li><li><em class="key">Advance information about session content</em>, including summaries, speakers and tags.</li></ul></div>
+          <div class="pz bleed">
+            <div class="pz-tabs" role="tablist" aria-label="Interviewees" hidden>
+              <button type="button" role="tab" id="pz-tab-adi" aria-controls="pz-adi" aria-selected="true"><img src="calc-adi.webp" alt="" width="560" height="951">Adi Shapira</button>
+              <button type="button" role="tab" id="pz-tab-yoav" aria-controls="pz-yoav" aria-selected="false" tabindex="-1"><img src="calc-yoav.webp" alt="" width="560" height="951">Yoav Ben-David</button>
             </div>
-          </div>
-          <div class="persona bleed">
-            <img class="portrait" src="calc-yoav.webp" width="560" height="951" alt="Persona portrait: Yoav Ben-David" loading="lazy">
-            <div class="p-cards">
-              <div><h3>Yoav Ben-David</h3><span class="bio">47, Tel Aviv</span><p>CEO of a real estate development company</p></div>
-              <div><h4>Motivation at events</h4><p>To attend only content that delivers real value: lectures that enhance business, and precise meetings for networking or collaboration.</p></div>
-              <div><h4>Pain points</h4><ul><li>Wasted time: <em class="key">hates irrelevant content</em> or lack of planning.</li><li>Difficulty making real-time decisions: insufficient advance info about content and speakers.</li></ul></div>
-              <div><h4>Needs</h4><ul><li><em class="key">Advance planning of an efficient, precise schedule</em> based on business interests.</li><li>Ability to schedule meetings in advance with relevant participants.</li></ul></div>
+            <div class="pz-card" id="pz-adi" role="tabpanel" aria-labelledby="pz-tab-adi">
+              <div class="pz-head">
+                <div>
+                  <h3>Adi Shapira</h3>
+                  <p class="pz-bio">34, Ra’anana · VP of Marketing at a global fintech company</p>
+                  <p class="pz-motive"><span>Motivation at events</span>To identify emerging trends early, meet potential partners, strengthen personal branding, and build smart connections.</p>
+                </div>
+              </div>
+              <div class="pz-cols">
+                <div class="pz-pain"><h4>Pain points</h4><ul><li><em class="key">Disorganized and unclear schedule</em>: overlaps between sessions, difficulty locating key people to meet.</li><li>Difficulty filtering participants: it's not clear who is attending and what their interests are.</li><li>Lack of accurate information about session content: unclear if a talk is worth attending.</li></ul></div>
+                <div class="pz-need"><h4>Needs</h4><ul><li><em class="key">Ability to identify and meet relevant participants</em>, both in advance and on site.</li><li>Smart documentation of connections and insights from the event.</li><li><em class="key">Advance information about session content</em>, including summaries, speakers and tags.</li></ul></div>
+              </div>
+            </div>
+            <div class="pz-card" id="pz-yoav" role="tabpanel" aria-labelledby="pz-tab-yoav">
+              <div class="pz-head">
+                <div>
+                  <h3>Yoav Ben-David</h3>
+                  <p class="pz-bio">47, Tel Aviv · CEO of a real estate development company</p>
+                  <p class="pz-motive"><span>Motivation at events</span>To attend only content that delivers real value: lectures that enhance business, and precise meetings for networking or collaboration.</p>
+                </div>
+              </div>
+              <div class="pz-cols">
+                <div class="pz-pain"><h4>Pain points</h4><ul><li>Wasted time: <em class="key">hates irrelevant content</em> or lack of planning.</li><li>Difficulty making real-time decisions: insufficient advance info about content and speakers.</li></ul></div>
+                <div class="pz-need"><h4>Needs</h4><ul><li><em class="key">Advance planning of an efficient, precise schedule</em> based on business interests.</li><li>Ability to schedule meetings in advance with relevant participants.</li></ul></div>
+              </div>
             </div>
           </div>
         </section>
@@ -780,7 +990,47 @@ body.p-calc {
           <h3>Low-fidelity wireframes</h3>
           <figure class="bleed"><div class="shotbox pad scrollx" tabindex="0" role="group" aria-label="Sketches"><img src="calc-sketches.webp" width="1783" height="710" alt="Hand-drawn sketches: log in, topics, main screen, schedule, add screen, about, review, profile and settings" loading="lazy"></div></figure>
           <h3>User flow</h3>
-          <figure class="bleed"><div class="shotbox pad scrollx" tabindex="0" role="group" aria-label="User flow"><img src="calc-userflow.webp" width="1692" height="876" alt="User flow: start, onboarding, sign up and favorite topics or sign in, then home page, schedule, lecture and lecturer pages, notifications, meeting suggestions, feedback, profile and settings" loading="lazy"></div></figure>
+          <figure class="uf-wrap bleed">
+            <div class="uf-box scrollx" tabindex="0" role="group" aria-label="User flow">
+              <svg class="uf" viewBox="13 132 1640 440" role="img" aria-labelledby="uf-title">
+                <title id="uf-title">User flow: start, onboarding, then sign up and favorite topics, or sign in (with forgot password). Both lead to the home page, which connects to your schedule, notifications and profile. Your schedule leads to the lecture page and the lecturer's page; notifications lead to meeting suggestions and lecture feedback; profile leads to settings.</title>
+                <g class="uf-edges">
+                  <g class="e" style="--d:.5"><path class="ln" pathLength="1" d="M151 361 H190"/><path class="hd" d="M183 356.5 L190 361 L183 365.5"/></g>
+                  <g class="e" style="--d:1.5"><path class="ln" pathLength="1" d="M364 357 H385 Q397 357 397 345 V282 Q397 270 409 270 H426"/><path class="hd" d="M419 265.5 L426 270 L419 274.5"/></g>
+                  <g class="e" style="--d:1.5"><path class="ln" pathLength="1" d="M364 365 H385 Q397 365 397 377 V439 Q397 451 409 451 H426"/><path class="hd" d="M419 446.5 L426 451 L419 455.5"/></g>
+                  <g class="e" style="--d:2.5"><path class="ln" pathLength="1" d="M570 270 H612"/><path class="hd" d="M605 265.5 L612 270 L605 274.5"/></g>
+                  <g class="e" style="--d:3.5"><path class="ln" pathLength="1" d="M766 270 H848 Q860 270 860 258 V182 Q860 170 872 170 H886"/><path class="hd" d="M879 165.5 L886 170 L879 174.5"/></g>
+                  <g class="e" style="--d:3.5"><path class="ln" pathLength="1" d="M570 451 H848 Q860 451 860 439 V270"/></g>
+                  <g class="e" style="--d:4.5"><path class="ln" pathLength="1" d="M966 192 V516"/></g>
+                  <g class="e" style="--d:4.5"><path class="ln" pathLength="1" d="M1038 170 H1080"/><path class="hd" d="M1073 165.5 L1080 170 L1073 174.5"/></g>
+                  <g class="e" style="--d:5.5"><path class="ln" pathLength="1" d="M1038 342 H1058 Q1070 342 1070 330 V170"/></g>
+                  <g class="e" style="--d:5.5"><path class="ln" pathLength="1" d="M1038 354 H1101"/><path class="hd" d="M1094 349.5 L1101 354 L1094 358.5"/></g>
+                  <g class="e" style="--d:5.5"><path class="ln" pathLength="1" d="M1038 366 H1058 Q1070 366 1070 378 V434 Q1070 446 1082 446 H1101"/><path class="hd" d="M1094 441.5 L1101 446 L1094 450.5"/></g>
+                  <g class="e" style="--d:5.5"><path class="ln" pathLength="1" d="M1038 538 H1080"/><path class="hd" d="M1073 533.5 L1080 538 L1073 542.5"/></g>
+                  <g class="e" style="--d:5.5"><path class="ln" pathLength="1" d="M1233 170 H1276"/><path class="hd" d="M1269 165.5 L1276 170 L1269 174.5"/></g>
+                  <g class="e" style="--d:6.5"><path class="ln" pathLength="1" d="M1427 170 H1470"/><path class="hd" d="M1463 165.5 L1470 170 L1463 174.5"/></g>
+                </g>
+                <g class="uf-nodes">
+                  <g class="n start" style="--d:0"><rect x="23" y="338" width="128" height="46" rx="10"/><text x="87" y="361">Start</text></g>
+                  <g class="n main" style="--d:1"><rect x="199" y="338" width="165" height="46" rx="10"/><text x="281.5" y="361">Onboarding</text></g>
+                  <g class="n main" style="--d:2"><rect x="435" y="247" width="135" height="46" rx="10"/><text x="502.5" y="270">Sign up</text></g>
+                  <g class="n main" style="--d:2"><rect x="435" y="428" width="135" height="46" rx="10"/><text x="502.5" y="451">Sign in</text></g>
+                  <g class="n second" style="--d:2"><rect x="435" y="484" width="135" height="44" rx="10"/><text x="502.5" y="506" class="sm">Forgot password</text></g>
+                  <g class="n main" style="--d:3"><rect x="621" y="247" width="145" height="46" rx="10"/><text x="693.5" y="270" class="sm">Favorite topics</text></g>
+                  <g class="n main" style="--d:4"><rect x="894" y="148" width="144" height="44" rx="10"/><text x="966" y="170">Home page</text></g>
+                  <g class="n main" style="--d:5"><rect x="894" y="332" width="144" height="44" rx="10"/><text x="966" y="354">Notifications</text></g>
+                  <g class="n main" style="--d:5"><rect x="894" y="516" width="144" height="44" rx="10"/><text x="966" y="538">Profile</text></g>
+                  <g class="n main" style="--d:5"><rect x="1088" y="148" width="145" height="44" rx="10"/><text x="1160.5" y="170">Your schedule</text></g>
+                  <g class="n second" style="--d:6"><rect x="1109" y="332" width="215" height="44" rx="10"/><text x="1216.5" y="354">Meeting suggestions</text></g>
+                  <g class="n second" style="--d:6"><rect x="1109" y="424" width="215" height="44" rx="10"/><text x="1216.5" y="446">Lecture feedback</text></g>
+                  <g class="n second" style="--d:6"><rect x="1088" y="516" width="145" height="44" rx="10"/><text x="1160.5" y="538">Settings</text></g>
+                  <g class="n second" style="--d:6"><rect x="1284" y="148" width="143" height="44" rx="10"/><text x="1355.5" y="170">Lecture page</text></g>
+                  <g class="n second" style="--d:7"><rect x="1478" y="148" width="164" height="44" rx="10"/><text x="1560" y="170">Lecturer’s page</text></g>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="uf-legend"><span><i class="start"></i>Start</span><span><i class="main"></i>Main flow</span><span><i class="second"></i>Second flow</span></figcaption>
+          </figure>
           <h3>High-fidelity wireframes</h3>
           <ul class="wf" tabindex="0" aria-label="High-fidelity wireframes">
             <li><img src="calc-wf-onboarding.webp" alt="Onboarding wireframe" loading="lazy"><b>Onboarding</b><span>A fast, in-app experience with fewer steps.</span></li>
@@ -790,10 +1040,14 @@ body.p-calc {
             <li><img src="calc-wf-lecture.webp" alt="Lecture information wireframe" loading="lazy"><b>Lecture information</b><span>Details of the lecture and who is speaking.</span></li>
             <li><img src="calc-wf-notif.webp" alt="Notifications wireframe" loading="lazy"><b>Notifications</b><span>Meetings, delays and requests, gathered in one place.</span></li>
           </ul>
+          <div class="wf-nav">
+            <button type="button" class="wf-btn prev" aria-label="Previous wireframes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button>
+            <button type="button" class="wf-btn next" aria-label="Next wireframes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
+          </div>
         </section>
 
         <section id="home">
-          <h2>The home screen, designed twice</h2>
+          <h2>A home screen built for discovery</h2>
           <p>At first, we designed a personalized homepage for registered users. Later, through further research, we identified the need to refresh the experience, attract a younger audience, and make it easier to discover and purchase event tickets.</p>
           <div class="evo bleed">
             <figure><img src="calc-home-old.webp" width="600" height="1209" alt="First home screen: your next conference and upcoming conferences" loading="lazy"><figcaption><b>Before</b>Only the conferences you're registered for.</figcaption></figure>
@@ -895,15 +1149,69 @@ body.p-calc {
               <button type="button" class="sc-btn next" aria-label="Next screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
             </div>
           </div>
+          <h3>Try the prototype</h3>
+          <p>A short click through of the main flow, from the first screen to setting a meeting. Tap the highlighted spot on each screen.</p>
+          <div class="proto bleed" aria-label="Clickable prototype">
+            <div class="pt-phone">
+              <img class="pt-screen" src="calc-onb-1.webp" width="600" height="1211" alt="Onboarding: Your journey begins here">
+              <button type="button" class="pt-hot" aria-label="Skip"></button>
+            </div>
+            <div class="pt-side">
+              <span class="pt-count" aria-live="polite">01 / 10</span>
+              <h4 class="pt-title">Onboarding</h4>
+              <p class="pt-text">Tap Skip.</p>
+              <ol class="pt-dots" aria-hidden="true"></ol>
+              <div class="pt-nav">
+                <button type="button" class="pt-btn pt-back" aria-label="Previous screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button>
+                <button type="button" class="pt-btn pt-next" aria-label="Next screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button>
+                <button type="button" class="pt-restart">Start over</button>
+              </div>
+            </div>
+          </div>
           <h3>Additional screens</h3>
-          <figure class="bleed"><div class="shotbox stone scrollx" tabindex="0" role="group" aria-label="Additional screens">
-            <img src="calc-more-1.webp" width="1481" height="621" alt="Settings, profile, host details with meeting times, and an empty My events screen" loading="lazy">
-            <img src="calc-more-2.webp" width="1600" height="574" alt="Lost connection, 404 error, email verification, filters and search" loading="lazy">
-          </div></figure>
+          <p>The quieter screens, grouped by the moment they belong to. Hover a group to spread it out, and click it to see the screens bigger.</p>
+          <div class="xs bleed">
+            <figure class="xs-group" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="xs-fan">
+                <img src="calc-x-settings.webp" width="306" height="618" alt="Settings: notifications, business meetings, language and privacy" loading="lazy">
+                <img src="calc-x-profile.webp" width="306" height="618" alt="Profile with conferences, reviews, meetings and interests" loading="lazy">
+                <img src="calc-x-speaker.webp" width="306" height="619" alt="Speaker details with a biography and meeting times" loading="lazy">
+              </div>
+              <figcaption><b>Your account</b>Settings, profile and a speaker’s details.</figcaption>
+            </figure>
+            <figure class="xs-group" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="xs-fan">
+                <img src="calc-x-offline.webp" width="278" height="562" alt="Oops, it looks like you have lost connection, with Try again" loading="lazy">
+                <img src="calc-x-404.webp" width="278" height="561" alt="404 error, page not found, with Go back home" loading="lazy">
+                <img src="calc-x-empty.webp" width="308" height="619" alt="No events yet, with Suggest conference" loading="lazy">
+              </div>
+              <figcaption><b>When something goes wrong</b>No connection, a missing page and an empty state.</figcaption>
+            </figure>
+            <figure class="xs-group" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="xs-fan">
+                <img src="calc-x-verify.webp" width="278" height="561" alt="Please check your email, with a four digit code" loading="lazy">
+                <img src="calc-x-filters.webp" width="278" height="563" alt="Filters by time of day, topics, venue and date" loading="lazy">
+                <img src="calc-x-search.webp" width="280" height="563" alt="Search with suggestions and history" loading="lazy">
+              </div>
+              <figcaption><b>Finding your way</b>Verify, filter and search.</figcaption>
+            </figure>
+          </div>
+          <dialog class="xs-view" aria-labelledby="xs-view-title">
+            <div class="xs-view-head">
+              <div><b id="xs-view-title"></b><span class="xs-view-sub"></span></div>
+              <button type="button" class="xs-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+            </div>
+            <div class="xs-view-shots"></div>
+          </dialog>
         </section>
 
         <section id="branding">
           <h2>Branding</h2>
+          <div class="logo-row first bleed">
+            <div><h3>Logo design</h3><p>The logo is inspired by “Calcalist” and centered on a circular form that represents the individual as the heart of the experience. The line subtly shapes the letter ‘C’. The orange tone reflects its innovative spirit and link to the brand.</p></div>
+            <img src="calc-logo.webp" width="420" height="420" alt="The logo: an orange circle with a black line running from its center to the edge" loading="lazy">
+          </div>
+          <h3>Color palette</h3>
           <p>The color palette is a refined mix of grays, blacks and vibrant oranges. The neutral tones provide balance and professionalism, while the orange hues bring energy and warmth, emphasizing human connections and innovation, the core values of the app.</p>
           <ul class="swatches bleed" aria-label="Color palette">
             <li style="--c:#E9E9E7">#E9E9E7</li><li style="--c:#C8C9CB">#C8C9CB</li><li style="--c:#767678" class="inv">#767678</li><li style="--c:#000000" class="inv">#000000</li><li style="--c:#FA471F">#FA471F</li><li style="--c:#FF6442">#FF6442</li><li style="--c:#FF8368">#FF8368</li>
@@ -915,10 +1223,47 @@ body.p-calc {
           <h3>Buttons</h3>
           <figure class="bleed"><div class="btnbox scrollx" tabindex="0" role="group" aria-label="Buttons"><img src="calc-buttons.webp" width="1780" height="450" alt="Button components: slide to start, time picker, navigation bar, toggles, rating slider, settings rows, note field, icon buttons, and schedule rows that slide to delete or add" loading="lazy"></div></figure>
           <h3>Cards</h3>
-          <figure class="bleed"><div class="shotbox scrollx" tabindex="0" role="group" aria-label="Cards"><img src="calc-cards.webp" width="1120" height="770" alt="Card components: lecture, event, confirmation, speaker, notification and feedback" loading="lazy"></div></figure>
-          <div class="logo-row bleed">
-            <div><h3>Logo design</h3><p>The logo is inspired by “Calcalist” and centered on a circular form that represents the individual as the heart of the experience. The line subtly shapes the letter ‘C’. The orange tone reflects its innovative spirit and link to the brand.</p></div>
-            <img src="calc-logo.webp" width="420" height="420" alt="The logo: an orange circle with a black line running from its center to the edge" loading="lazy">
+          <div class="cc bleed" role="group" aria-label="Card components: lecture, event, confirmation, speaker, notification and feedback">
+            <div class="cc-col">
+              <div class="cc-card cc-lecture">
+                <div class="cc-row"><span class="cc-time">09:30</span><span class="cc-ic cc-dark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></div>
+                <b class="cc-title">Innovation Beyond Tomorrow</b>
+                <p class="cc-quote">This session will explore the strategies, innovations, and opportunities driving the growth of Israel’s high-tech sector on the global stage.</p>
+                <div class="cc-hosts"><span class="cc-chip"><img src="calc-av-dror.webp" width="96" height="96" alt="" loading="lazy">Dror Bin</span><span class="cc-chip"><img src="calc-av-daphna.webp" width="96" height="96" alt="" loading="lazy">Daphna Altman</span></div>
+                <span class="cc-btn">Add to schedule</span>
+              </div>
+              <div class="cc-card cc-black cc-feedback">
+                <span class="cc-small">10:52</span>
+                <p class="cc-hey"><i aria-hidden="true"></i>Hey Melissa!</p>
+                <p class="cc-big">Let us know how was your lecture Innovation Beyond Tomorrow</p>
+                <span class="cc-ic cc-white" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <div class="cc-col">
+              <div class="cc-card cc-event">
+                <div class="cc-row"><b class="cc-title">BOOST High-Tech Israel</b><span class="cc-ic cc-orange" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
+                <p class="cc-meta"><span>20/01/25</span><span>10:00</span></p>
+                <p class="cc-venue">David InterContinental Hotel, Tel Aviv</p>
+                <p class="cc-desc">Discover the leaders, trends, and innovations shaping the future of Israeli high-tech.</p>
+                <p class="cc-strong">“BOOST High-Tech Israel, where ideas meet opportunities”</p>
+              </div>
+              <div class="cc-card cc-speaker">
+                <div class="cc-person"><img src="calc-av-dorit.webp" width="160" height="160" alt="" loading="lazy"><div><b>Dorit Halfi</b><span>Data Scientist · Elbit</span></div></div>
+                <p class="cc-bio">A Data Scientist at Elbit Systems, uses advanced analytics and machine learning to drive innovative solutions in defense technology.</p>
+                <span class="cc-btn cc-coral">Request sent</span>
+              </div>
+            </div>
+            <div class="cc-col">
+              <div class="cc-card cc-black cc-confirm">
+                <span class="cc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <b>Perfect!</b>
+                <span>Meeting confirmed!</span>
+              </div>
+              <div class="cc-card cc-notif">
+                <div class="cc-row"><b>Lecture notification</b><span class="cc-small">11:05</span></div>
+                <p>Your lecture has been postponed in 15 min!</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1063,6 +1408,155 @@ body.p-calc {
   var v0 = items[cur].querySelector('video'); if (v0) v0.pause();
   var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); layout(); } }, { threshold: 0.4 });
   io.observe(root);
+})();
+
+// Interviews: one persona at a time, switched by tabs (click or arrow keys).
+(function () {
+  var list = document.querySelector('.pz-tabs');
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  list.hidden = false;
+  list.parentNode.classList.add('pz-live');
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+  });
+  select(tabs[0]);
+})();
+
+// User flow: builds itself once when it comes into view, and again on hover.
+(function () {
+  var svg = document.querySelector('.uf');
+  if (!svg || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  svg.classList.add('uf-armed');
+  var busy = false;
+  function play() {
+    if (busy) return;
+    busy = true;
+    svg.classList.remove('play');
+    void svg.getBoundingClientRect();
+    svg.classList.add('play');
+    setTimeout(function () { busy = false; }, 2000);
+  }
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    play();
+    svg.closest('.uf-box').addEventListener('mouseenter', play);
+  }, { threshold: 0.35 });
+  io.observe(svg);
+})();
+
+// High-fidelity wireframes: outlined arrows move the row one screen at a time.
+(function () {
+  var row = document.querySelector('ul.wf'), nav = document.querySelector('.wf-nav');
+  if (!row || !nav) return;
+  var prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
+  function step() { var li = row.querySelector('li'); return li ? li.offsetWidth + 16 : 228; }
+  function update() {
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+  }
+  prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// Prototype: each screen has one hotspot that leads to the next. A tap anywhere else shows where to tap.
+(function () {
+  var root = document.querySelector('.proto');
+  if (!root) return;
+  var S = [
+    { src: 'calc-onb-1.webp', alt: 'Onboarding: Your journey begins here', title: 'Onboarding', text: 'Tap Skip.', label: 'Skip', hot: [85.5, 9.5, 12, 3.6], r: 99 },
+    { src: 'calc-onb-2.webp', alt: 'Onboarding: Find your next big opportunity', title: 'Onboarding', text: 'Slide to start. Here, a tap on the bar is enough.', label: 'Start', hot: [50, 90.7, 75.5, 6.2], r: 99 },
+    { src: 'calc-login.webp', alt: 'Create account form', title: 'Create an account', text: 'Tap Log in.', label: 'Log in', hot: [49.8, 80.5, 37.4, 6.4], r: 99 },
+    { src: 'calc-personal.webp', alt: 'Choose your favourite topics', title: 'Choose your topics', text: 'Tap Next.', label: 'Next', hot: [78.5, 91.2, 26.4, 5.1], r: 99 },
+    { src: 'calc-home-new.webp', alt: 'Home screen with events to explore', title: 'Home', text: 'Open the first event.', label: 'Open the event', hot: [50.2, 42.2, 79.6, 38], r: 12 },
+    { src: 'calc-event.webp', alt: 'Event page with a confirmation sheet', title: 'Event registration', text: 'You’re in. Add it to your schedule.', label: 'Add to schedule', hot: [71.5, 93, 39, 5.1], r: 99 },
+    { src: 'calc-sched-1.webp', alt: 'Your schedule, with three parallel lectures', title: 'Your schedule', text: 'Open the BOOST lecture.', label: 'Open the lecture', hot: [50.1, 54.6, 79.8, 10.6], r: 10 },
+    { src: 'calc-lecture.webp', alt: 'Lecture details with its hosts', title: 'Lecture and hosts', text: 'Tap Dror Bin to meet the host.', label: 'Dror Bin', hot: [27.7, 64.4, 30.6, 5], r: 99 },
+    { src: 'calc-host.webp', alt: 'Host profile: Dror Bin', title: 'Host information', text: 'Ask for a meeting.', label: 'I want a meeting', hot: [49.4, 81.3, 36, 5], r: 99 },
+    { src: 'calc-meet.webp', alt: 'Meeting suggestions', title: 'Meeting suggestions', text: 'Set a meeting with Dorit.', label: 'Set meeting', hot: [68.5, 49, 34.6, 5], r: 99 }
+  ];
+  var img = root.querySelector('.pt-screen'), hot = root.querySelector('.pt-hot'), phone = root.querySelector('.pt-phone');
+  var count = root.querySelector('.pt-count'), title = root.querySelector('.pt-title'), text = root.querySelector('.pt-text');
+  var dots = root.querySelector('.pt-dots'), back = root.querySelector('.pt-back'), fwd = root.querySelector('.pt-next');
+  var cur = 0, done = false;
+  S.forEach(function () { dots.appendChild(document.createElement('li')); });
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ping() { hot.classList.remove('ping'); void hot.offsetWidth; hot.classList.add('ping'); }
+  function show(i) {
+    cur = i; done = false;
+    var s = S[i];
+    img.src = s.src; img.alt = s.alt;
+    hot.hidden = false;
+    hot.style.left = (s.hot[0] - s.hot[2] / 2) + '%'; hot.style.top = (s.hot[1] - s.hot[3] / 2) + '%';
+    hot.style.width = s.hot[2] + '%'; hot.style.height = s.hot[3] + '%'; hot.style.borderRadius = s.r + 'px';
+    hot.setAttribute('aria-label', s.label);
+    count.textContent = pad(i + 1) + ' / ' + S.length;
+    title.textContent = s.title; text.textContent = s.text;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : k < i ? 'done' : ''; });
+    back.disabled = i === 0; fwd.disabled = false;
+    ping();
+    if (S[i + 1]) { var pre = new Image(); pre.src = S[i + 1].src; }
+  }
+  function finish() {
+    done = true; hot.hidden = true;
+    title.textContent = 'Meeting set'; text.textContent = 'That’s the main flow, from the first screen to a meeting. Start over to try it again.';
+    Array.prototype.forEach.call(dots.children, function (d) { d.className = 'done'; });
+    fwd.disabled = true;
+  }
+  function advance() { if (cur < S.length - 1) show(cur + 1); else finish(); }
+  hot.addEventListener('click', function (e) { e.stopPropagation(); advance(); });
+  phone.addEventListener('click', function () { if (!done) ping(); });
+  fwd.addEventListener('click', advance);
+  back.addEventListener('click', function () { if (done) show(cur); else if (cur > 0) show(cur - 1); });
+  root.querySelector('.pt-restart').addEventListener('click', function () { show(0); });
+  show(0);
+  hot.classList.remove('ping');
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ping(); } }, { threshold: 0.5 });
+  io.observe(phone);
+})();
+
+// Additional screens: click (or Enter) a group to see its screens bigger.
+(function () {
+  var dlg = document.querySelector('.xs-view');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var title = dlg.querySelector('#xs-view-title'), sub = dlg.querySelector('.xs-view-sub'), shots = dlg.querySelector('.xs-view-shots'), opener = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.xs-group'), function (g) {
+    var cap = g.querySelector('figcaption'), name = cap.querySelector('b').textContent;
+    g.setAttribute('aria-label', name + ': see the screens bigger');
+    function open() {
+      opener = g;
+      title.textContent = name;
+      sub.textContent = cap.textContent.slice(name.length);
+      shots.innerHTML = '';
+      Array.prototype.forEach.call(g.querySelectorAll('.xs-fan img'), function (im) {
+        var c = im.cloneNode(); c.loading = 'eager'; shots.appendChild(c);
+      });
+      dlg.showModal();
+    }
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  dlg.querySelector('.xs-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (opener) opener.focus({ preventScroll: true }); });
 })();
 </script>
 </body>
