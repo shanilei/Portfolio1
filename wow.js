@@ -63,16 +63,12 @@
     active = tag;
     tag.li.classList.add('is-active');
     intro.setAttribute('data-tint', tag.color);
-    gallery.classList.add('wow-filtering');
-    cards.forEach(function (c) { c.el.classList.toggle('wow-match', tag.hits.indexOf(c) > -1); });
   }
   function clearActive(tag) {
     if (tag && active !== tag) return;
     if (active) active.li.classList.remove('is-active');
     active = null;
     intro.removeAttribute('data-tint');
-    gallery.classList.remove('wow-filtering');
-    cards.forEach(function (c) { c.el.classList.remove('wow-match'); });
   }
   function goTo(tag) {
     var first = tag.hits[0];
