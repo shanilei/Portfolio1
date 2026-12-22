@@ -1,0 +1,126 @@
+/* ------------------------------------------------------------
+   "Ask me anything" chat (behavior in ask.js, content in ask-data.js)
+   ------------------------------------------------------------ */
+
+/* ---------- Step 2: the chat panel ---------- */
+html.ask-locked { overflow: hidden; }
+.ask-panel {
+  position: fixed; inset: 0 0 0 auto; width: 440px; max-width: 100vw; height: 100dvh; max-height: none; margin: 0; padding: 0;
+  border: 0; border-radius: 28px 0 0 28px; background: #FBFAF9; color: #20211F; font-family: var(--sans, "Inter", sans-serif);
+  box-shadow: -24px 0 60px -20px rgba(60, 30, 40, .25); overflow: hidden;
+  transform: translateX(104%); transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.ask-panel.is-open { transform: none; }
+.ask-panel::backdrop { background: rgba(30, 24, 28, .16); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+/* soft haze in the top-right corner */
+.ask-panel::before {
+  content: ""; position: absolute; right: -120px; top: -140px; width: 380px; height: 320px; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(247, 157, 203, .55) 0%, rgba(255, 150, 126, .28) 45%, rgba(251, 250, 249, 0) 100%);
+}
+.ask-inner { position: relative; display: flex; flex-direction: column; height: 100%; }
+
+.ask-head { display: flex; align-items: center; gap: 12px; padding: 20px 16px 16px 22px; }
+.ask-avatar { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #F79DCB, #FF967E); color: #fff; font-family: var(--serif, "Instrument Serif", serif); font-style: italic; font-size: 24px; line-height: 1; }
+.ask-avatar::after { content: ""; position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #3BB26B; box-shadow: 0 0 0 2px #FBFAF9; }
+.ask-titles { flex: 1; min-width: 0; }
+.ask-title { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.ask-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(32, 33, 31, .14); border-radius: 50%; background: rgba(255, 255, 255, .7); color: #20211F; cursor: pointer; transition: background .2s ease; }
+.ask-close:hover { background: #fff; }
+.ask-close svg { width: 16px; height: 16px; }
+
+.ask-log { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 22px 20px; display: flex; flex-direction: column; gap: 12px; overscroll-behavior: contain; }
+.ask-msg { max-width: 86%; padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+.ask-msg p { margin: 0; }
+.ask-msg.from-shani { align-self: flex-start; background: #fff; border: 1px solid rgba(32, 33, 31, .1); border-radius: 18px 18px 18px 6px; }
+.ask-msg.from-you { align-self: flex-end; background: #20211F; color: #fff; border-radius: 18px 18px 6px 18px; }
+.ask-msg a { display: inline-block; margin-top: 8px; color: #20211F; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ask-msg a:hover { color: #B061C8; }
+.ask-msg.todo { color: #8A6D00; background: #FFF8DF; }
+.ask-in { animation: ask-in .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+
+.ask-typing { align-self: flex-start; display: flex; gap: 5px; padding: 14px 16px; background: #fff; border: 1px solid rgba(32, 33, 31, .1); border-radius: 18px 18px 18px 6px; }
+.ask-typing i { width: 6px; height: 6px; border-radius: 50%; background: #B8B4B0; animation: ask-dot .9s ease-in-out infinite; }
+.ask-typing i:nth-child(2) { animation-delay: .15s; } .ask-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ask-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.ask-form { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 16px 18px 22px; }
+/* the two suggested questions above the input */
+.ask-suggest { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 4px 22px 12px; }
+.ask-suggest[hidden] { display: none; }
+.ask-suggest.rise .ask-q { animation: ask-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+.ask-suggest.rise .ask-q:nth-child(2) { animation-delay: .12s; }
+@keyframes ask-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* the caret while the greeting types itself */
+.ask-msg.is-typing p::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: ask-caret .8s steps(1) infinite; }
+@keyframes ask-caret { 50% { opacity: 0; } }
+.ask-q { max-width: 100%; padding: 10px 16px; border: 1px solid rgba(176, 97, 200, .28); border-radius: 100px; background: rgba(255, 255, 255, .7); color: #20211F; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.ask-q:hover { background: #fff; border-color: #B061C8; }
+.ask-q:focus-visible { outline: 2px solid #B061C8; outline-offset: 2px; }
+.ask-input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1px solid rgba(32, 33, 31, .14); border-radius: 100px; background: #fff; color: #20211F; font: inherit; font-size: 15px; }
+.ask-input::placeholder { color: #8C8A87; }
+.ask-input:focus { outline: none; border-color: #B061C8; box-shadow: 0 0 0 3px rgba(176, 97, 200, .15); }
+.ask-send { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #F79DCB, #FF967E); color: #fff; cursor: pointer; }
+.ask-send svg { width: 18px; height: 18px; }
+.ask-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* phones: a full-screen sheet that rises from the bottom */
+@media (max-width: 767px) {
+  .ask-panel { inset: auto 0 0 0; width: 100vw; height: calc(100dvh - 12px); border-radius: 24px 24px 0 0; box-shadow: 0 -20px 50px -20px rgba(60, 30, 40, .3); transform: translateY(104%); }
+  .ask-panel.is-open { transform: none; }
+  .ask-head { padding-top: 16px; }
+  .ask-form { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-panel, .ask-q { transition: none; }
+  .ask-in, .ask-typing i, .ask-suggest.rise .ask-q { animation: none; }
+}
+
+/* ---------- Step 3: used-up questions ---------- */
+.ask-msg.faded { opacity: .55; transition: opacity .4s ease; }
+.ask-out { align-self: stretch; margin-top: 6px; padding: 22px 22px 20px; border-radius: 22px; background: linear-gradient(135deg, #F7E6FB, #FFF1E2); }
+.ask-out-title { margin: 0; font-family: var(--serif, "Instrument Serif", serif); font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; color: #20211F; }
+.ask-out-text { margin: 8px 0 18px; font-size: 15px; line-height: 1.5; color: #4A4B48; }
+.ask-out-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-out-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(32, 33, 31, .14); border-radius: 100px; background: #fff; color: #20211F; font-size: 14px; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.ask-out-btn:hover { border-color: rgba(32, 33, 31, .35); transform: translateY(-1px); }
+.ask-out-btn.primary { border: 0; background: linear-gradient(135deg, #F79DCB, #FF967E); color: #fff; }
+
+/* ---------- Floating sticker: a blue circle with "Ask me anything" around a star, bottom right ---------- */
+.ask-fab {
+  position: fixed; right: 28px; bottom: 28px; z-index: 60;
+  display: grid; place-items: center; width: 116px; height: 116px; padding: 0;
+  border: 0; border-radius: 50%; background: #BBDCEC; color: #20211F; cursor: pointer;
+  box-shadow: 0 16px 36px -16px rgba(60, 110, 140, .5), 0 3px 10px rgba(60, 110, 140, .12);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.85);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s, box-shadow .3s ease;
+}
+.ask-fab.show { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.ask-fab.show:hover { transform: scale(1.04); box-shadow: 0 20px 42px -16px rgba(60, 110, 140, .6), 0 3px 10px rgba(60, 110, 140, .14); }
+.ask-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: ask-sway 70s infinite; }
+/* hover still spins the words; the sway above runs on the whole ring */
+.ask-ring text { transform-box: view-box; transform-origin: 58px 58px; animation: ask-spin 14s linear infinite; animation-play-state: paused; }
+.ask-fab:hover .ask-ring text, .ask-fab:focus-visible .ask-ring text { animation-play-state: running; }
+/* turns a bit one way for 5s, back the other way for 5s, then rests for a minute */
+@keyframes ask-sway {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  7.143% { transform: rotate(100deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  14.286%, 100% { transform: rotate(0deg); }
+}
+.ask-ring text { font-family: var(--sans, "Inter", sans-serif); font-size: 11px; font-weight: 500; letter-spacing: 1.6px; fill: #20211F; }
+@keyframes ask-spin { to { transform: rotate(360deg); } }
+.ask-ring { transform-origin: 50% 50%; }
+.ask-star { width: 30px; height: 30px; fill: #20211F; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.ask-fab:hover .ask-star { transform: rotate(45deg) scale(1.08); }
+/* the back-to-top button moves to the bottom left on pages with the balloon */
+body.has-ask-fab .to-top { right: auto; left: clamp(16px, 2.5vw, 32px); }
+@media (max-width: 640px) {
+  .ask-fab { right: 16px; bottom: 16px; width: 96px; height: 96px; }
+  .ask-star { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-fab, .ask-fab.show, .ask-star, .ask-msg.faded, .ask-out-btn { transition: none; }
+  .ask-fab.show:hover, .ask-fab:hover .ask-star, .ask-out-btn:hover { transform: none; }
+  .ask-ring, .ask-ring text { animation: none; }
+}

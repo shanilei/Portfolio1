@@ -55,7 +55,7 @@ a { color: inherit; text-decoration: none; }
 .skip:focus { left: 12px; top: 12px; }
 
 /* ---------- Introduction ---------- */
-.intro { position: relative; min-height: 555px; overflow: hidden; }
+.intro { position: relative; min-height: 495px; overflow: hidden; }
 .haze { position: absolute; pointer-events: none; }
 .haze.rose {
   left: -5%; top: -170px; width: 64%; height: 360px;
@@ -343,8 +343,12 @@ a { color: inherit; text-decoration: none; }
   <link rel="stylesheet" href="reveal.css">
   <script>document.documentElement.classList.add('rv-on');setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove('rv-on');},2500);</script>
   <script src="reveal.js" defer></script>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=5">
   <script src="site.js" defer></script>
+  <script src="wow.js?v=5" defer></script>
+  <link rel="stylesheet" href="ask.css?v=10">
+  <script src="ask-data.js?v=4" defer></script>
+  <script src="ask.js?v=11" defer></script>
 </head>
 <body>
   <div class="cursor-glow" aria-hidden="true"></div>
@@ -354,6 +358,10 @@ a { color: inherit; text-decoration: none; }
   <header class="intro">
     <div class="haze rose" aria-hidden="true"></div>
     <div class="haze apricot" aria-hidden="true"></div>
+    <div class="haze tint" data-tint="pink" aria-hidden="true"></div>
+    <div class="haze tint" data-tint="blue" aria-hidden="true"></div>
+    <div class="haze tint" data-tint="orange" aria-hidden="true"></div>
+    <div class="haze tint" data-tint="cream" aria-hidden="true"></div>
 
     <nav class="nav" aria-label="Main">
       <a class="logo" href="index.html">Shani Leibner</a>
@@ -372,7 +380,7 @@ a { color: inherit; text-decoration: none; }
 
     <div class="statement">
       <p class="hello">Hi, I’m Shani</p>
-      <h1><span>A creative eye.</span><span>A thoughtful approach.</span></h1>
+      <h1><span>A creative <em>eye.</em></span><span>A <em>thoughtful</em> approach.</span></h1>
       <ul class="tags" aria-label="Disciplines">
         <li class="tag t-pink">Product design</li>
         <li class="tag t-blue">AI</li>
