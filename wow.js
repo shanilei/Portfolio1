@@ -99,13 +99,8 @@
     btn.className = 'tag-btn';
     btn.textContent = name;
     btn.setAttribute('aria-label', name + ': ' + count.toLowerCase() + ', go to ' + (n === 1 ? 'it' : 'the first one'));
-    var pill = document.createElement('span');
-    pill.className = 'tag-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    pill.textContent = count + ' ↓';
     li.textContent = '';
     li.appendChild(btn);
-    li.appendChild(pill);
     li.classList.add('wow-tag');
 
     var hovered = false, holding = false, lastPointer = 'mouse';
