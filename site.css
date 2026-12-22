@@ -233,3 +233,14 @@ html body [tabindex="0"]:focus-visible { outline: 2px solid #20211F; outline-off
 .wow-glow i[data-g="dream"]    { background: radial-gradient(60% 55% at 50% 58%, rgba(181, 169, 228, .32), rgba(181, 169, 228, .12) 45%, rgba(249, 249, 248, 0) 75%); }
 .wow-glow i[data-g="hotjar"]   { background: radial-gradient(60% 55% at 50% 58%, rgba(246, 194, 170, .42), rgba(246, 194, 170, .14) 45%, rgba(249, 249, 248, 0) 75%); }
 .wow-glow i[data-g="cart"]     { background: radial-gradient(60% 55% at 50% 58%, rgba(239, 201, 147, .45), rgba(239, 201, 147, .15) 45%, rgba(249, 249, 248, 0) 75%); }
+
+/* Contact me in the nav: see-through like the About and CV pills beside it */
+.nav > .action, .nav-actions .action {
+  background: rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(32, 33, 31, .16); color: var(--ink, #20211F);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.nav > .action:hover, .nav-actions .action:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(32, 33, 31, .3); }
+.nav > .action, .nav-actions .action { gap: 6px; padding-right: 12px; }
+.nav > .action .badge, .nav-actions .action .badge { width: 22px; margin-left: -1px; background: transparent; }
+.nav > .action .badge path, .nav-actions .action .badge path { stroke: var(--ink, #20211F); }

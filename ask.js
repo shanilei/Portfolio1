@@ -2,7 +2,7 @@
 // The round blue sticker at the bottom right opens the chat panel.
 
 // The chat panel and its answers. A modal <dialog> that slides in from the right
-// (a bottom sheet on phones). Answers come only from ask-data.js. Two suggested questions
+// (a bottom sheet on phones). Answers come only from ask-data.js. Three suggested questions
 // sit above the input. Each visitor gets a few questions
 // per page load (data.limit); a typed question that matches nothing isn't counted.
 (function () {
@@ -44,11 +44,11 @@
     left.textContent = n + (n === 1 ? ' question left' : ' questions left');   // for screen readers only
   }
 
-  // ---------- two suggested questions above the input ----------
+  // ---------- three suggested questions above the input ----------
   // They show questions not asked yet; the next one moves in after each answer.
   function renderSuggest() {
     suggest.innerHTML = '';
-    notAsked(2).forEach(function (q) {
+    notAsked(3).forEach(function (q) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ask-q'; b.textContent = q.q;
       b.addEventListener('click', function () { if (busy) return; input.focus({ preventScroll: true }); ask(q, q.q); });
@@ -65,6 +65,31 @@
     var p = document.createElement('p'); p.textContent = text; m.appendChild(p);
     if (link) { var a = document.createElement('a'); a.href = link.href; a.textContent = link.label; if (/\.pdf$/.test(link.href)) { a.target = '_blank'; a.rel = 'noopener'; } m.appendChild(a); }
     return add(m);
+  }
+  // Shani's messages type themselves out, letter by letter. Screen readers get the whole
+  // sentence once (a hidden copy), not every letter.
+  function typeOut(text, link, speed, done) {
+    if (reduce) { var b = bubble('shani', text, link); if (done) done(b); return b; }
+    var m = bubble('shani', '');
+    var p = m.querySelector('p'), sr = document.createElement('span'), i = 0;
+    p.setAttribute('aria-hidden', 'true');
+    sr.className = 'ask-sr'; sr.textContent = text; m.insertBefore(sr, p);
+    m.classList.add('is-typing');
+    var t = setInterval(function () {
+      i++; p.textContent = text.slice(0, i);
+      log.scrollTop = log.scrollHeight;
+      if (i >= text.length) {
+        clearInterval(t);
+        m.classList.remove('is-typing');
+        if (link) {
+          var a = document.createElement('a'); a.href = link.href; a.textContent = link.label;
+          if (/\.pdf$/.test(link.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+          a.classList.add('ask-in'); m.appendChild(a); log.scrollTop = log.scrollHeight;
+        }
+        if (done) done(m);
+      }
+    }, speed);
+    return m;
   }
   function notAsked(n) { return data.questions.filter(function (q) { return asked.indexOf(q.id) < 0; }).slice(0, n); }
   function typing(then) {
@@ -110,16 +135,16 @@
     busy = true;
     bubble('you', text);
     typing(function () {
-      busy = false;
       if (q) {
         asked.push(q.id);
         used++; renderCount();
-        if (!q.a || q.a === 'TODO') bubble('shani', 'TODO: this answer still needs to be written in ask-data.js.').classList.add('todo');
-        else bubble('shani', q.a, q.link);
-        if (used >= LIMIT) { outOfTokens(); var first = log.querySelector('.ask-out a'); if (first) first.focus({ preventScroll: true }); return; }
-        renderSuggest();
+        typeOut(q.a, q.link, 14, function () {
+          busy = false;
+          if (used >= LIMIT) { outOfTokens(); var first = log.querySelector('.ask-out a'); if (first) first.focus({ preventScroll: true }); return; }
+          renderSuggest();
+        });
       } else {
-        bubble('shani', 'I only know a few things so far. Try one of the questions below.');
+        typeOut('I only know a few things so far. Try one of the questions below.', null, 18, function () { busy = false; });
       }
     });
   }
@@ -128,24 +153,15 @@
     if (started) return;
     started = true;
     renderCount();
-    if (reduce) { bubble('shani', data.intro); renderSuggest(); return; }
-    // a second after opening, the greeting bubble opens and types itself out,
+    if (reduce) { typeOut(data.intro); renderSuggest(); return; }
+    // as soon as the panel has slid in, the greeting bubble opens and types itself out,
     // then the suggested questions rise from below
     suggest.hidden = true;
     setTimeout(function () {
-      var m = bubble('shani', '');
-      var p = m.querySelector('p'), full = data.intro, i = 0;
-      p.setAttribute('aria-label', full);
-      m.classList.add('is-typing');
-      var t = setInterval(function () {
-        i++; p.textContent = full.slice(0, i);
-        if (i >= full.length) {
-          clearInterval(t);
-          m.classList.remove('is-typing'); p.removeAttribute('aria-label');
-          setTimeout(function () { renderSuggest(); suggest.classList.add('rise'); }, 250);
-        }
-      }, 32);
-    }, 1000);
+      typeOut(data.intro, null, 22, function () {
+        setTimeout(function () { renderSuggest(); suggest.classList.add('rise'); }, 150);
+      });
+    }, 400);
   }
 
   // ---------- open and close ----------

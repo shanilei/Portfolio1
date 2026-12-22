@@ -9,6 +9,8 @@ window.ASK_DATA = {
       link: { label: "See the case study", href: "checkout-agent.html" } },
     { id: "ai", q: "How do you bring AI into design?", keywords: ["ai", "agent", "llm", "bring", "design for", "artificial", "claude"],
       a: "I see AI as a creative partner and a way to explore ideas faster. I use tools like Claude Code to experiment, build prototypes, explore design systems, and turn ideas into working experiences." },
+    { id: "enjoy", q: "What do you enjoy outside of design?", keywords: ["enjoy", "outside of design", "hobby", "hobbies", "free time", "travel", "traveling", "music", "photography", "culture", "fun"],
+      a: "I love traveling, listening to music, photography, and exploring different cultures. I believe inspiration can be found everywhere, and that the world around us constantly offers new perspectives on design." },
     { id: "build", q: "What are you building outside of work?", keywords: ["build", "building", "outside", "code", "side", "lucid", "app"],
       a: "I'm always exploring new ideas and building things on my own. Lately, I've been experimenting with AI-powered projects and finding new ways to connect design, technology, and creativity.",
       link: { label: "See Lucid", href: "dream-journal.html" } },
