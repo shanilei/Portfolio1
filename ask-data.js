@@ -2,7 +2,7 @@
 // ask.js only reads this file.
 window.ASK_DATA = {
   limit: 3,
-  intro: "Hi, I'm Shani. Ask me anything about my work.",
+  intro: "Hi, I'm Shani.\nLet's talk design, AI, and everything in between",
   questions: [
     { id: "wix", q: "What did you work on at Wix?", keywords: ["wix", "work on", "own", "role", "job", "checkout", "agent"],
       a: "At Wix, I worked on eCommerce experiences, focusing on Cart & Checkout. I owned the UX of an AI-powered Checkout recommendations feature, taking it from concept to launch across the Wix ecosystem.",
